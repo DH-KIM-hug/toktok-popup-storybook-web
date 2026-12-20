@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360" preserveAspectRatio="none">
+ <defs>
+  <g id="limb">
+   <path d="M43-5V59M75 0V29" fill="none" stroke="#fef2c4" stroke-width="1.5"/>
+   <path id="star" d="M43 40L49 52 62 54 52 63 55 76 43 70 31 76 33 63 24 54 37 52Z" fill="#f0a544"/>
+   <path id="gold" d="M43 40V66L31 76 33 63 24 54 37 52Z" fill="#ffdf72"/>
+   <use href="#star" transform="translate(51,-5) scale(.56)"/><use href="#gold" transform="translate(51,-5) scale(.56)"/>
+   <path d="M-4 200L19 134 41 202H31L50 245H39L61 290H-4Z" fill="#42816a"/>
+   <path d="M19 138V290H-12V166L6 145Z" fill="#2d5d54"/>
+   <path d="M0 254L9 205 28 257H22L36 298H0Z" fill="#84a565"/>
+   <path d="M0 260Q35 273 90 364H0Z" fill="#76a65d"/>
+   <path d="M0 360V288Q23 291 21 320Q43 269 52 301Q54 326 39 336Q89 307 85 338L77 360Z" fill="#3b8060"/>
+   <path d="M12 361L35 312M31 360L71 337" stroke="#245b50" stroke-linecap="round" stroke-width="3"/>
+   <path d="M37 309C27 292 49 285 46 304C62 294 66 316 49 312C61 329 33 332 39 314C23 327 16 303 37 309" fill="#fff7d8"/><circle cx="42" cy="310" r="5" fill="#ef9638"/>
+  </g>
+ </defs>
+ <use href="#limb"/><use href="#limb" transform="translate(400 0) scale(-1 1)"/>
+</svg>

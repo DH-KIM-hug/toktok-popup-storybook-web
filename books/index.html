@@ -7,15 +7,31 @@
 <meta name="theme-color" content="#97492e">
 <title>톡톡 팝업동화</title>
 <link rel="icon" href="assets/logo.webp">
-<link rel="stylesheet" href="book/reader.css?v=0117f2a4dfac">
-<script defer src="book/voice/lines.js?v=a981e9b373c7"></script>
-<script defer src="book/reader.min.js?v=a503da9c6810"></script>
+<link rel="stylesheet" href="book/reader.css?v=0b1de48064d5">
+<script defer src="book/registry.js?v=e571a6a1d8ce"></script>
+<script defer src="book/start.js?v=046ef54dac6a"></script>
 </head>
 <body>
 <main id="shelf" hidden>
-  <div class="brand"><img src="assets/logo.webp" alt="">톡톡 팝업동화</div>
-  <h1>어떤 동화를 펼쳐 볼까?</h1>
-  <div id="titles"></div>
+  <div class="mast">
+    <a id="brand" href="?" aria-label="톡톡 팝업동화 처음으로"><img src="assets/logo.webp" alt=""><span>톡톡 <b>팝업동화</b></span></a>
+    <button class="favorites" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21C8 18 2 14 2 8.5A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8.5C22 14 16 18 12 21Z"/></svg>내 책장</button>
+    <button id="search" aria-label="책 찾기" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15 15 6 6"/></svg></button>
+  </div>
+  <div id="finder" hidden><input id="keyword" aria-label="동화 제목" type="search" placeholder="찾고 싶은 동화 제목" autocomplete="off"><button id="cancelSearch">닫기</button></div>
+  <section id="spotlight" aria-label="추천 동화">
+    <div id="feature"></div>
+    <button id="previousBook" aria-label="이전 추천 동화"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button id="nextBook" aria-label="다음 추천 동화"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    <div id="markers" aria-label="추천 동화 고르기"></div>
+  </section>
+  <div id="browse">
+    <div class="catalog"><h1>동화 모음</h1><span id="total" aria-live="polite"></span></div>
+    <nav id="genres" aria-label="동화 종류"></nav>
+  </div>
+  <section id="shelves" aria-label="동화 목록"></section>
+  <p id="empty" hidden></p>
+  <button id="up" hidden>맨 위로 <span>↑</span></button>
 </main>
 <main id="reader" hidden>
   <header>

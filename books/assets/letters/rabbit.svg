@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="토끼와 거북이" width="1410" height="891" viewBox="-10 -3 470 297" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd">
+  <title>토끼와 거북이</title>
+  <defs>
+    <g id="hare" fill="#ce3953">
+      <!-- 토. The first two syllables push off on a diagonal. -->
+      <g transform="translate(8 41) rotate(-8 49 43) skewX(-12)">
+        <path d="M14 1Q53 -2 97 1Q103 2 101 9L100 16Q99 21 94 21H37V30L84 28Q90 28 90 34V40Q90 46 85 46L37 47V55L96 54Q102 54 101 60L100 68Q99 73 95 73L68 74L67 85L103 83Q111 83 109 91L108 99Q107 104 100 104L5 108Q-2 108-2 101V94Q-2 87 4 87L41 86V74H16Q10 74 10 67L9 9Q9 1 14 1Z"/>
+      </g>
+      <!-- 끼. The two bends of ㄲ continue into the ears. -->
+      <g transform="translate(132 33) rotate(-4 60 64) skewX(-8)">
+        <path d="M-3 32Q-3 27 3 27L15 26C-3 2-3-17 8-18C19-19 32 4 36 23Q44 24 43 33Q42 75 14 99Q8 104 3 100L-6 92Q-11 88-6 82Q12 65 17 48L4 49Q-3 49-3 43Z"/>
+        <path d="M49 26Q48 20 57 20C39-8 43-23 52-24C64-25 76 0 79 19Q87 20 86 28Q86 73 54 102Q49 106 43 102L33 95Q29 90 34 85Q56 63 59 42H53Q47 42 48 36Z"/>
+        <path d="M95 17Q95 9 102 8L116 8Q124 8 124 17L123 107Q123 115 116 115L100 115Q93 115 93 108Z"/>
+      </g>
+    </g>
+    <g id="and" transform="translate(262 54) rotate(6 50 40)" fill="#91313d">
+      <path d="M30 5Q59 5 59 31Q59 50 41 55V62L62 60Q65 60 65 65L65 72Q65 77 59 78Q36 84 9 84Q1 84 1 78V70Q1 65 6 65L20 64V55Q2 50 2 31Q2 5 30 5ZM30 21Q21 21 21 31Q21 41 30 41Q40 41 40 31Q40 21 30 21Z"/>
+      <path d="M68 5Q68 0 73 0L83 -1Q89 -1 89 6V34L96 33Q103 33 103 39L103 47Q103 52 98 52H89V82Q89 88 83 88H73Q67 88 67 82Z"/>
+    </g>
+    <g id="tortoise" fill="#16573b">
+      <!-- 거 -->
+      <g transform="translate(61 161) rotate(-3 60 55)">
+        <path d="M2 14Q2 7 9 7L61 6Q74 6 73 20C71 54 59 87 18 103Q11 106 7 100L0 88Q-4 81 4 77Q39 61 40 32H9Q2 32 2 25Z"/>
+        <path d="M99 7Q99 0 106 0L120 0Q127 0 127 8L127 102Q127 111 119 111L105 111Q98 111 98 104L98 64H81Q74 64 74 57V47Q74 41 81 41H99Z"/>
+      </g>
+      <!-- 북 -->
+      <g transform="translate(199 159)">
+        <path d="M11 8Q11 2 18 2H32Q39 2 39 9V15H83V8Q83 1 91 1H104Q111 1 111 8V44Q111 51 103 51H19Q11 51 11 43ZM39 28V38H83V28Z"/>
+        <path d="M5 57H117Q122 57 122 63V70Q122 76 116 76H76V84H103Q110 84 110 91V116Q110 121 104 121H88Q82 121 82 116V101H18Q11 101 11 95V90Q11 84 18 84H47V76H6Q0 76 0 70V63Q0 57 5 57Z"/>
+      </g>
+      <!-- 이. The shell runs along the side of the counter. -->
+      <g transform="translate(330 161) rotate(3 60 55)">
+        <path id="ring" d="M43 7C70 7 88 25 88 56C88 86 72 105 43 105C17 105 0 86 0 56C0 27 16 7 43 7ZM44 32C33 32 29 42 29 56C29 72 34 81 44 81C54 81 59 71 59 56C59 41 54 32 44 32Z"/>
+        <path d="M94 7Q94 0 101 0H117Q124 0 124 7V104Q124 111 117 111H101Q94 111 94 104Z"/>
+      </g>
+    </g>
+    <g id="type"><use href="#hare"/><use href="#and"/><use href="#tortoise"/></g>
+    <clipPath id="shell"><use href="#ring"/></clipPath>
+  </defs>
+  <use href="#type" stroke="#83532f" stroke-width="11" transform="translate(0 3)" opacity=".46"/>
+  <use href="#type" stroke="#fff1d7" stroke-width="11"/>
+  <use href="#type"/>
+  <g transform="translate(132 33) rotate(-4 60 64) skewX(-8)">
+    <path fill="#ff9988" d="M21 21Q3-8 10-9Q16-9 29 21ZM63 15Q47-13 53-15Q59-16 72 15Z"/>
+  </g>
+  <g transform="translate(330 161) rotate(3 60 55)" clip-path="url(#shell)" stroke="#215939" stroke-width="2">
+    <path fill="#85aa43" d="M22 6L39 0L64 11L56 31H30Z"/>
+    <path fill="#578331" d="M22 6L30 31L20 53L-5 45L0 20Z"/>
+    <path fill="#a4ba3c" d="M64 10L90 21L87 46L67 53L56 31Z"/>
+    <path fill="#99b63b" d="M-6 45L20 53L31 81L17 98L0 85Z"/>
+    <path fill="#4c832f" d="M67 53L90 45L94 83L72 100L56 81Z"/>
+    <path fill="#7ea138" d="M31 81H56L72 99L56 112L31 114L17 98Z"/>
+  </g>
+</svg>

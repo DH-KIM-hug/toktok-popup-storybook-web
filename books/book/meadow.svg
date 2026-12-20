@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="440" viewBox="0 0 1400 440" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ad5dd"/><stop offset=".72" stop-color="#ffefbf"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#a4c477"/><stop offset="1" stop-color="#e3d475"/></linearGradient>
+  <filter id="lift" height="150%" x="-15%" y="-15%" width="130%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#68442e" flood-opacity=".18"/></filter>
+  <g id="pine">
+    <path d="M-6 1H7V-134H-5Z" fill="#90643a"/>
+    <path d="M0-219Q-18-165-40-148L-24-145Q-47-103-60-96L-38-93Q-53-53-77-35Q-54-21 0-24Z" fill="#235b55"/>
+    <path d="M0-219Q16-179 40-153L27-148Q43-116 61-96L38-91Q56-55 75-37Q49-22 0-24Z" fill="#43846a"/>
+    <path d="M12-134l8 7m-6 21 16 9m-16 30 22 15m-18-30 26 14" stroke="#a4be80" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="cloud"><path d="M0 0C-16-6-5-37 24-29C32-61 82-72 100-33C116-48 145-34 143-19Q175-18 172-2Q120 6 0 0Z" fill="#fff9dd"/><path d="M19-4Q85 1 133-7L154-2Q86 5 19-4" fill="#ead7b9"/></g>
+  <g id="daisy"><path fill="#ffefd0" d="M-4-5C-12-24 11-24 6-5C25-14 25 10 6 5C14 24-12 24-6 5C-26 10-23-12-4-5Z"/><circle r="5.5" fill="#f49637"/></g>
+  <g id="bush"><path d="M0 0Q-84-107-24-75Q-24-135-2-126Q19-114 15-67Q38-109 58-86Q75-61 25 0Z" fill="#4c9366"/><path d="M-7-100L2-1M36-64L4 0M-32-50L-3 0" fill="none" stroke="#286653" stroke-width="5" stroke-linecap="round"/></g>
+  <g id="star"><path d="M0-30 10-10 31-7 16 8 19 29 0 19-19 29-16 8-31-7-9-10Z" fill="#e8972b"/><path d="M0-30V16L-19 29-16 8-31-7-9-10Z" fill="#ffdc65"/><path d="M0 4 10-10 31-7 16 8 19 29Z" fill="#ffbf36"/></g>
+  <pattern id="paper" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5H4M1 0V4" stroke="#935d29" stroke-width=".78" opacity=".062"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H1400V440H0Z"/>
+<g fill="none" stroke="#598e93" stroke-width="3" stroke-linecap="round"><path d="M555 68q16-4 21 12 4-15 20-19m3-17q10-4 15 8 4-10 14-13m-18 48q10-3 15 7 6-11 14-11"/></g>
+<g filter="url(#lift)">
+  <use href="#cloud" transform="translate(-38,159) scale(1.26)"/>
+  <use href="#cloud" transform="translate(675,145) scale(.77)"/>
+  <use href="#cloud" transform="translate(1196,144) scale(1.19)"/>
+  <use href="#cloud" transform="translate(940,220) scale(.65)"/>
+  <path fill="#8abca0" d="M0 230Q113 202 309 313Q526 338 650 252T943 279Q1165 337 1400 176V440H0Z"/>
+  <path fill="#629c76" d="M0 247Q172 269 290 324C578 426 596 282 850 259Q1207 353 1400 255V440H0Z"/>
+  <path fill="url(#hill)" d="M0 304C379 284 335 414 662 326S1171 290 1400 342V440H0Z"/>
+  <path fill="#cada87" d="M0 323Q140 302 406 374T1071 345Q1258 319 1400 356V440H0Z"/>
+  <use href="#pine" transform="translate(9,374) scale(1.24)"/>
+  <use href="#pine" transform="translate(97,365) scale(.83)"/>
+  <use href="#pine" transform="translate(1310,355) scale(.95)"/>
+  <use href="#pine" transform="translate(1393,394) scale(1.34)"/>
+  <path fill="#76a65b" d="M-1 343Q90 327 209 378T519 441H0ZM1072 447C1224 385 1286 341 1400 352V442Z"/>
+  <use href="#bush" transform="translate(9,455) scale(1.24)"/>
+  <use href="#bush" transform="translate(95,454) scale(.61)"/>
+  <use href="#bush" transform="translate(1355,461) scale(1.12)"/>
+  <use href="#bush" transform="translate(1235,470) scale(.77)"/>
+  <use href="#daisy" transform="translate(58,390) rotate(26) scale(1.13)"/>
+  <use href="#daisy" transform="translate(139,421) rotate(12) scale(.86)"/>
+  <use href="#daisy" transform="translate(1301,410) rotate(27)"/>
+  <use href="#daisy" transform="translate(1360,375) rotate(15) scale(.7)"/>
+</g>
+<g stroke="#fef1b8" stroke-width="2.7"><path d="M114 0V55M164 0V96M1291 0V73M1238 0V30"/></g>
+<g filter="url(#lift)"><use href="#star" transform="translate(114 60) rotate(-14)"/><use href="#star" transform="translate(164 100) rotate(11) scale(.57)"/><use href="#star" transform="translate(1291 86) rotate(19) scale(.94)"/><use href="#star" transform="translate(1238 35) rotate(-12) scale(.58)"/></g>
+<path fill="url(#paper)" d="M0 0H1400V440H0Z"/>
+</svg>
