@@ -106,3 +106,4 @@ body.capture header,body.capture footer{display:none}
  #words{font-size:16px;line-height:1.36;margin-bottom:6px}
  #stage{bottom:calc(var(--bottom) + 188px)}
 }
+#compare{display:block;width:fit-content;margin:9px auto 0;padding:9px 12px;color:#295f57;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
