@@ -41,6 +41,9 @@ body.capture main{inset:0}
   border-radius:32px;color:#26403d;background:#fff3d9;box-shadow:0 3px 0 #293431,0 5px 15px #56201436}
 #looks button{padding:0 clamp(10px,1.6vw,24px);min-height:44px;font-size:clamp(14px,1.85vmin,18px);font-weight:750;border-radius:24px}
 #looks button[aria-pressed=true]{background:#165746;color:#fff8df}
+@media(max-width:780px){
+  #looks button{padding:0 clamp(5px,1.8vw,12px);font-size:clamp(12px,3.55vw,15px)}
+}
 @media(orientation:landscape){
   .study h1{display:none}
   .study:not(.capture) main{top:max(8%,calc(env(safe-area-inset-top) + 61px))}
@@ -51,11 +54,14 @@ body.capture main{inset:0}
   #looks{top:max(10.5%,calc(env(safe-area-inset-top) + 62px))}
   .study:not(.capture) main{top:max(18%,calc(env(safe-area-inset-top) + 120px))}
 }
+@media(orientation:landscape) and (min-width:571px) and (max-width:740px){
+  #looks button{padding:0 6px;font-size:13px}
+}
 @media(orientation:landscape) and (max-width:570px){
   .study header{gap:3px}
   .study header a{display:none}
-  #looks{left:calc(50% - 20px)}
-  #looks button{padding:0 7px;font-size:13px}
+  #looks{left:calc(50% - 24px)}
+  #looks button{padding:0 5px;font-size:12px}
 }
 @media(max-width:645px){
   h1{font-size:clamp(14px,4.65vw,24px);white-space:nowrap}header{gap:6px}
