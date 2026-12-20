@@ -41,11 +41,12 @@
     const resume=id===last()&&place.ch&&place.name
     const link=url(id,resume?place.ch:1)
     const read=resume?'이어 읽기':'책 펼치기'
+    const preview=resume?id+'-'+place.ch:id
     $('#feature').innerHTML='<a class="selection" href="'+link+'" aria-label="'+label(b.title)+' '+read+'">'+
       '<div class="about"><span class="eyebrow">'+(resume?'읽던 동화 · '+place.ch+'장':'오늘의 팝업북')+'</span>'+
       '<img class="logotype" src="'+b.lettering+'?v='+b.version+'" alt="'+label(b.title)+'">'+
       '<span class="openBook">'+read+'<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>'+
-      '<img class="unfold" fetchpriority="high" src="book/featured/'+id+'.webp?v='+window.shelfData.reader+'" alt=""></a>'
+      '<img class="unfold" fetchpriority="high" src="book/featured/'+preview+'.webp?v='+window.shelfData.library+'" alt=""></a>'
     $('#markers').innerHTML=ids.map((key,j)=>'<button data-spot="'+j+'" aria-pressed="'+(j===featured)+'" aria-label="'+label(byId.get(key).title)+'"></button>').join('')
   }
   function filterRow(){
