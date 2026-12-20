@@ -70,10 +70,23 @@ body.capture main{inset:0}
 @media(max-width:570px){
   #atelier button{font-size:clamp(13px,3.7vw,15px);padding:0 clamp(5px,2.1vw,10px)}
 }
-@media(orientation:landscape) and (max-width:570px){
+@media(orientation:portrait) and (max-width:470px){
+  #atelier{top:max(8vh,env(safe-area-inset-top) + 61px);flex-direction:column;align-items:center;gap:9px}
+  #atelier button{padding:0 clamp(6px,2.45vw,10px)}
+  .atelier:not(.capture) main{top:max(22%,env(safe-area-inset-top) + 182px)}
+}
+@media(orientation:landscape) and (max-width:730px){
+  #atelier button{font-size:13px;padding:0 6px}
+}
+@media(orientation:landscape) and (max-width:610px){
   .atelier header a{display:none}
   #atelier{left:calc(50% - 25px)}
   #atelier button{font-size:12px;padding:0 4px}
+}
+@media(orientation:landscape) and (max-width:545px){
+  .atelier #again{display:none}
+  #atelier{left:calc(50% - 50px)}
+  #atelier button{min-width:36px}
 }
 @media(orientation:landscape) and (max-height:540px){
   .atelier footer{display:block}
