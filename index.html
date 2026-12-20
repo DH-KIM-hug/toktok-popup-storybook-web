@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="톡톡 팝업동화 · 나의 빨간 자동차. 책을 펼치고 꽃밭 속 자동차를 찾아보세요.">
+<link rel="preload" href="popup/print.webp" as="image">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#af563b">
+<title>꽃밭과 문 · 톡톡 팝업동화</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="popup/reader.css">
+<script defer src="popup.js"></script>
+</head>
+<body>
+<header>
+  <a class="round" href="popup/flower.mp4" aria-label="11초 영상 보기" title="11초 영상 보기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 8l6 4-6 4Z" fill="#ffcc60"/></svg>
+  </a>
+  <button id="again" class="round" aria-label="책 다시 펼치기" title="책 다시 펼치기">
+    <svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+  </button>
+  <h1>나의 빨간 자동차</h1>
+  <button class="round" id="zoom" aria-label="크게 보기" title="크게 보기" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.3"/><path d="M15.5 15.5 22 22M6.8 10h6.4"/><path class="plus" d="M10 6.8v6.4"/></svg>
+  </button>
+  <button class="round" id="orbit" aria-label="옆에서 보기" title="옆에서 보기">
+    <svg viewBox="0 0 24 24"><path d="M12 5l-9 3 9 4 9-4z" fill="#f8cf67"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></svg>
+  </button>
+</header>
+<main>
+  <canvas aria-label="접고 펼치는 꽃밭 팝업북" tabindex="0"></canvas>
+  <img id="fallback" hidden loading="lazy" src="comparison/popup.jpg" alt="꽃밭에 빨간 자동차를 두고 나비를 쫓아 달려가는 이현이의 팝업북">
+  <div id="loading">책을 펼치고 있어요</div>
+</main>
+<footer>
+  <p id="tip">왼쪽을 밀어 책을 접거나 오른쪽을 움직여 둘러보세요.</p>
+  <section>
+    <button id="shut">접기</button>
+    <input type="range" min="0" max="1000" value="1000" aria-label="책 펼친 정도">
+    <button id="open">펼치기</button>
+    <button id="peek" aria-pressed="false"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M12 7C17 -1 23 6 17 10C26 11 22 19 16 16C19 25 8 25 9 17C1 23 -1 12 6 11C-1 5 8 0 12 7Z" fill="#fff3c4" stroke="#82401f" stroke-width="1.3"/><circle cx="12" cy="12" r="3.4" fill="#ffae18"/></svg><span>꽃 젖히기</span></button>
+  </section>
+</footer>
+<a id="movie" href="popup/flower.mp4" hidden>펼쳐지는 영상 보기</a>
+</body>
+</html>
