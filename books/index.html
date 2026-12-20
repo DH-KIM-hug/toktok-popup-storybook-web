@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#97492e">
 <title>톡톡 팝업동화</title>
 <link rel="icon" href="assets/logo.webp">
-<link rel="stylesheet" href="book/reader.css?v=9ee528f4638e">
+<link rel="stylesheet" href="book/reader.css?v=0117f2a4dfac">
 <script defer src="book/voice/lines.js?v=a981e9b373c7"></script>
-<script defer src="book/reader.min.js?v=7e5c2e8f0a88"></script>
+<script defer src="book/reader.min.js?v=a503da9c6810"></script>
 </head>
 <body>
 <main id="shelf" hidden>
@@ -31,14 +31,28 @@
     <div id="loading">책을 펼치고 있어요</div>
   </div>
   <footer>
+    <section id="passage" hidden aria-labelledby="passageName">
+      <div class="passageBar">
+        <strong id="passageName"></strong>
+        <button id="continuous" aria-pressed="true"><span></span>연속 읽기</button>
+        <button id="hideText" aria-label="본문 닫기">×</button>
+      </div>
+      <div id="sentences"></div>
+    </section>
     <p id="words" aria-live="polite"></p>
     <div class="row">
       <button id="prev" class="circle arrow" aria-label="이전 장면"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
-      <button id="read"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="currentColor"/></svg><span>읽어 주기</span></button>
+      <button id="read"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="currentColor"/></svg><span>연속 읽기</span></button>
       <button id="action"></button>
       <button id="next" class="circle arrow" aria-label="다음 장면"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
     </div>
-    <div id="timeline"><span id="count"></span><input type="range" id="fold" min="0" max="1000" value="1000" aria-label="책 접고 펼치기"><button id="shut">책 덮기</button></div>
+    <div id="timeline">
+      <button id="showText" aria-expanded="false" aria-controls="passage"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>본문</button>
+      <span id="count"></span>
+      <input type="range" id="pageSeek" min="1" step="1" value="1" aria-label="장면 이동">
+      <button id="shut">책 덮기</button>
+    </div>
+    <div id="seekPreview" hidden><img alt=""><span></span></div>
   </footer>
 </main>
 <dialog id="index">
@@ -48,5 +62,6 @@
   <a href="?" id="compare"></a>
 </dialog>
 <audio id="voice" preload="none"></audio>
+<audio id="effect" preload="none"></audio>
 </body>
 </html>
