@@ -169,7 +169,9 @@ body.atHome{background:repeating-linear-gradient(0deg,#7e411003 0 1px,transparen
 #total{font-size:15px;color:#806244;background:#f4e5c8;border-radius:30px;padding:3px 10px}
 #genres{display:flex;position:relative;gap:6px;overflow:auto;scrollbar-width:none;padding:3px 0;white-space:nowrap;scroll-padding:14px}
 #genres::-webkit-scrollbar{display:none}
-#genres button{padding:0 clamp(11px,1.25cqw,19px);height:44px;border-radius:23px;color:#78553d;font-size:clamp(14px,1.35cqw,18px)}
+#genres :is(button,.detailLink){padding:0 clamp(11px,1.25cqw,19px);height:44px;border-radius:23px;color:#78553d;font-size:clamp(14px,1.35cqw,18px)}
+#genres a.detailLink{display:inline-flex;align-items:center;color:#215c50;background:#d9f0dd}
+#genres a.detailLink:hover{background:#c7e8cd}
 #genres button[aria-pressed=true]{color:white;background:var(--forest);box-shadow:0 2px 0 #133f30}
 #shelves{--across:4;--gap:clamp(22px,3cqw,48px);--space:clamp(49px,5.3cqw,79px);display:grid;grid-template-columns:repeat(var(--across),minmax(0,1fr));gap:var(--space) var(--gap);padding:0 1.55% var(--space);overflow:visible}
 .hardback{position:relative;min-width:0;aspect-ratio:4/3;isolation:auto}
@@ -198,7 +200,7 @@ body.atHome{background:repeating-linear-gradient(0deg,#7e411003 0 1px,transparen
 @container (max-width:1020px){
  #browse{flex-wrap:wrap;gap:10px;margin:24px 0 19px}
  #genres{gap:5px}
- #genres button{font-size:15px}
+ #genres :is(button,.detailLink){font-size:15px}
  #shelves{--across:3}
  .hardback:nth-child(4n+1):before{content:none}
  .hardback:nth-child(3n+1):before{content:"";width:calc(310% + 2 * var(--gap));left:-5%}
@@ -257,7 +259,7 @@ body.atHome{background:repeating-linear-gradient(0deg,#7e411003 0 1px,transparen
  .catalog h1{font-size:clamp(19px,2.6cqw,24px)}
  #total{font-size:13px;padding:2px 8px}
  #genres{gap:2px;margin:0;padding:2px 0}
- #genres button{font-size:14px;padding:0 clamp(9px,1.3cqw,14px);height:37px}
+ #genres :is(button,.detailLink){font-size:14px;padding:0 clamp(9px,1.3cqw,14px);height:37px}
  #shelves{--gap:clamp(17px,2.6cqw,32px);--space:39px}
  .hardback:before{height:14px}
  .jacket{border-radius:4px 10px 10px 4px}

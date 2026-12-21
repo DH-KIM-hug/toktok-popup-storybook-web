@@ -15,7 +15,8 @@
     'little_mermaid','bremen','princess_pea','nutcracker','night_before','gingerbread','elves_shoemaker']
   const sortIds=[...new Set([...order,...byId.keys()])].filter(id=>byId.has(id))
   const illustrated=sortIds.filter(id=>originals.includes(id))
-  const genres=[{icon:'all',title:'전체',ids:sortIds},{icon:'crayon',title:'크레용',ids:illustrated},
+  const complete=illustrated.length===books.length
+  const genres=[{icon:'all',title:'전체',ids:sortIds},...(complete?[]:[{icon:'crayon',title:'크레용',ids:illustrated}]),
     ...['korean','animal','princess','world','original','christmas'].map(x=>rows.find(row=>row.icon===x))]
   const url=(id,n=1)=>'?book='+id+'&ch='+n
   const label=str=>str.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
@@ -57,6 +58,13 @@
   function filterRow(){
     const current=genres.findIndex(x=>x.icon===genre)
     $('#genres').innerHTML=genres.map(({icon,title},i)=>'<button data-genre="'+icon+'" aria-pressed="'+(current===i)+'">'+title.replace('우리나라 옛이야기','전래동화').replace('세계 옛이야기','세계 명작')+'</button>').join('')
+    if(complete){
+      const link=document.createElement('a')
+      link.href='book/review/details/index.html'
+      link.className='detailLink'
+      link.textContent='확대 장면'
+      $('#genres').firstElementChild.after(link)
+    }
   }
   function cover(id,i){
     const b=byId.get(id),place=progress(id),[x,y,w,h]=b.printBox||b.box
@@ -102,7 +110,7 @@
     if(!chip)return
     const previous=genre
     genre=chip.dataset.genre
-    for(const c of $('#genres').children)c.setAttribute('aria-pressed',c===chip)
+    for(const c of $('#genres').querySelectorAll('button'))c.setAttribute('aria-pressed',c===chip)
     if(chip.offsetLeft<$('#genres').scrollLeft||chip.offsetLeft+chip.offsetWidth>$('#genres').clientWidth+$('#genres').scrollLeft)
       $('#genres').scrollLeft=chip.offsetLeft-14
     show()
