@@ -283,50 +283,50 @@ body.atHome{background:repeating-linear-gradient(0deg,#7e411003 0 1px,transparen
 /* The open book gets the full centre. Keep the action buttons within
    thumb reach and reserve the bottom strip for narration. */
 @container (min-aspect-ratio: 3/2) and (max-height:590px){
- #reader:not(.reading){
+ body:not(.capture) #reader:not(.reading){
    --deck:clamp(90px,12.5cqw,116px);
    --edge-width:calc(var(--side) + var(--deck) + 4px);
  }
- #reader:not(.reading) #stage{inset:var(--top) var(--edge-width) calc(var(--bottom) + 28px)}
+ body:not(.capture) #reader:not(.reading) #stage{inset:var(--top) var(--edge-width) calc(var(--bottom) + 28px)}
  body:not(.capture) #reader:not(.reading) canvas{
    width:100cqw;height:100cqh;top:calc(-1 * var(--top));left:calc(-1 * var(--edge-width))
  }
- #reader:not(.reading):has(#zoom[aria-pressed=true]) #words{
+ body:not(.capture) #reader:not(.reading):has(#zoom[aria-pressed=true]) #words{
    background:#4c241fd9;padding:3px 13px;border-radius:18px;
  }
- #reader.withLongLines:not(.reading) #stage{bottom:calc(var(--bottom) + 47px)}
- #reader:not(.reading) #title{
+ body:not(.capture) #reader.withLongLines:not(.reading) #stage{bottom:calc(var(--bottom) + 47px)}
+ body:not(.capture) #reader:not(.reading) #title{
    position:fixed;top:calc(var(--top) + 60px);left:var(--side);
    width:var(--deck);min-height:36px;align-items:center;justify-content:center;
  }
- #reader:not(.reading) #title span{font-size:clamp(15px,4.6cqh,21px);overflow-wrap:anywhere}
- #reader:not(.reading) #zoom{margin-left:auto}
- #reader:not(.reading) .row{
+ body:not(.capture) #reader:not(.reading) #title span{font-size:clamp(15px,4.6cqh,21px);overflow-wrap:anywhere}
+ body:not(.capture) #reader:not(.reading) #zoom{margin-left:auto}
+ body:not(.capture) #reader:not(.reading) .row{
    position:fixed;bottom:calc(var(--bottom) + 58px);left:var(--side);
    width:var(--deck);flex-direction:column;gap:10px;
  }
- #reader:not(.reading) .row button:not(.arrow){
+ body:not(.capture) #reader:not(.reading) .row button:not(.arrow){
    width:100%;padding:5px 3px;gap:4px;min-height:44px;white-space:normal;
    font-size:clamp(12px,1.8cqw,15px);line-height:1.17;word-break:keep-all;
  }
- #reader:not(.reading) #words{max-width:calc(100cqw - 2 * var(--rail));font-size:clamp(14px,4cqh,18px)}
+ body:not(.capture) #reader:not(.reading) #words{max-width:calc(100cqw - 2 * var(--rail));font-size:clamp(14px,4cqh,18px)}
 }
 @container (min-aspect-ratio: 3/2) and (max-height:305px){
- #reader:not(.reading) #title{top:calc(var(--top) + 47px);min-height:30px}
- #reader:not(.reading) #title span{font-size:14px;line-height:1.05}
- #reader:not(.reading) .row{gap:7px;bottom:calc(var(--bottom) + 51px)}
- #reader:not(.reading) .row button:not(.arrow){min-height:38px;font-size:12px}
+ body:not(.capture) #reader:not(.reading) #title{top:calc(var(--top) + 47px);min-height:30px}
+ body:not(.capture) #reader:not(.reading) #title span{font-size:14px;line-height:1.05}
+ body:not(.capture) #reader:not(.reading) .row{gap:7px;bottom:calc(var(--bottom) + 51px)}
+ body:not(.capture) #reader:not(.reading) .row button:not(.arrow){min-height:38px;font-size:12px}
 }
 @container (min-height:591px) and (min-width:970px){
- #reader:not(.reading) #stage{bottom:calc(var(--bottom) + 104px)}
- #reader:not(.reading) footer{
+ body:not(.capture) #reader:not(.reading) #stage{bottom:calc(var(--bottom) + 104px)}
+ body:not(.capture) #reader:not(.reading) footer{
    display:grid;grid-template-columns:auto auto;gap:11px clamp(16px,3cqw,52px);justify-content:center;
  }
- #reader:not(.reading) #words{grid-column:1/-1}
- #reader:not(.reading) #pageSeek{width:clamp(162px,24cqw,335px)}
+ body:not(.capture) #reader:not(.reading) #words{grid-column:1/-1}
+ body:not(.capture) #reader:not(.reading) #pageSeek{width:clamp(162px,24cqw,335px)}
 }
 @container (min-height:591px) and (min-aspect-ratio:1/1){
  body:not(.capture) #reader:not(.reading) canvas{top:calc(-1 * (var(--top) + clamp(51px,7.1cqmin,72px)));height:100cqh}
- #reader:not(.reading):has(#zoom[aria-pressed=true]) #words{background:#502818e0;padding:2px 16px;border-radius:16px;justify-self:center}
- #reader:not(.reading):has(#zoom[aria-pressed=true]) #title{filter:drop-shadow(0 0 4px #3e1e0b)}
+ body:not(.capture) #reader:not(.reading):has(#zoom[aria-pressed=true]) #words{background:#502818e0;padding:2px 16px;border-radius:16px;justify-self:center}
+ body:not(.capture) #reader:not(.reading):has(#zoom[aria-pressed=true]) #title{filter:drop-shadow(0 0 4px #3e1e0b)}
 }
