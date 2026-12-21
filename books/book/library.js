@@ -1,6 +1,6 @@
 ;(function(){
   const $=s=>document.querySelector(s)
-  const {books,rows}=window.shelfData
+  const {books,rows,originals}=window.shelfData
   const byId=new Map(books.map(b=>[b.id,b]))
   function saved(key,fallback={}){
     try{return JSON.parse(localStorage.getItem('popup-'+key))??fallback}catch{return fallback}
@@ -11,9 +11,12 @@
   const pins=new Set(saved('hearts',[]).filter(id=>byId.has(id)))
   const last=()=>{try{return localStorage.getItem('popup-recent')}catch{return ''}}
   const progress=id=>saved('reader-'+id)
-  const order=['three_pigs','rapunzel','red_car','patjuk','frog','rabbit','sunmoon','sun_wind','turnip','lion_mouse','fox_crane','little_mermaid','bremen','princess_pea','nutcracker','night_before','gingerbread','elves_shoemaker']
+  const order=['three_pigs','rapunzel','red_car',...originals,
+    'little_mermaid','bremen','princess_pea','nutcracker','night_before','gingerbread','elves_shoemaker']
   const sortIds=[...new Set([...order,...byId.keys()])].filter(id=>byId.has(id))
-  const genres=[{icon:'all',title:'전체',ids:sortIds},...['korean','animal','princess','world','original','christmas'].map(x=>rows.find(row=>row.icon===x))]
+  const illustrated=sortIds.filter(id=>originals.includes(id))
+  const genres=[{icon:'all',title:'전체',ids:sortIds},{icon:'crayon',title:'크레용',ids:illustrated},
+    ...['korean','animal','princess','world','original','christmas'].map(x=>rows.find(row=>row.icon===x))]
   const url=(id,n=1)=>'?book='+id+'&ch='+n
   const label=str=>str.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
   const heart=$('.favorites svg').outerHTML
@@ -25,14 +28,16 @@
       return view||{}
     }catch{return {}}
   }
-  const view=savedView()
+  const restored=savedView(),wanted=new URLSearchParams(location.search).get('shelf')
+  const view=wanted&&wanted!==restored.genre?{genre:wanted}:restored
   let genre=genres.some(x=>x.icon===view.genre)?view.genre:'all'
   let mine=!!view.mine,searching=!!view.searching,featured=0
   const input=$('#keyword')
   input.value=view.word||''
   const normalize=s=>s.toLowerCase().replace(/[^가-힣a-z0-9]/g,'')
   function selection(){
-    return [...new Set([last(),...order.slice(0,4)])].filter(id=>byId.has(id)).slice(0,4)
+    const list=genre==='crayon'?illustrated:sortIds
+    return [...new Set([last(),...list])].filter(id=>list.includes(id)).slice(0,4)
   }
   function spotlight(i){
     const ids=selection()
@@ -65,6 +70,12 @@
       '<button class="pin" data-pin="'+id+'" aria-label="'+title+' 내 책장에 담기" aria-pressed="'+pinned+'">'+heart+'</button></article>'
   }
   function show(){
+    if(location.protocol.startsWith('http')){
+      const u=new URL(location.href)
+      if(genre==='crayon')u.searchParams.set('shelf',genre)
+      else u.searchParams.delete('shelf')
+      if(u.href!==location.href)history.replaceState(history.state,'',u)
+    }
     $('.favorites').setAttribute('aria-pressed',mine)
     $('#search').setAttribute('aria-expanded',searching)
     $('#finder').hidden=!searching
@@ -82,18 +93,20 @@
   }
   function reset(){
     searching=false;mine=false;genre='all';input.value=''
-    filterRow();show();shelf.scrollTo(0,0)
+    filterRow();show();spotlight(0);shelf.scrollTo(0,0)
   }
   $('#empty').onclick=reset
-  $('#brand').onclick=e=>{e.preventDefault();reset();spotlight(0)}
+  $('#brand').onclick=e=>{e.preventDefault();reset()}
   $('#genres').onclick=e=>{
     const chip=e.target.closest('[data-genre]')
     if(!chip)return
+    const previous=genre
     genre=chip.dataset.genre
     for(const c of $('#genres').children)c.setAttribute('aria-pressed',c===chip)
     if(chip.offsetLeft<$('#genres').scrollLeft||chip.offsetLeft+chip.offsetWidth>$('#genres').clientWidth+$('#genres').scrollLeft)
       $('#genres').scrollLeft=chip.offsetLeft-14
     show()
+    if(genre!==previous&&(genre==='crayon'||previous==='crayon'))spotlight(0)
   }
   $('.favorites').onclick=()=>{mine=!mine;searching=false;show()}
   fork.onclick=e=>{
