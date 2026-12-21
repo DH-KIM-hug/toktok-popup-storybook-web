@@ -11,7 +11,7 @@
   const pins=new Set(saved('hearts',[]).filter(id=>byId.has(id)))
   const last=()=>{try{return localStorage.getItem('popup-recent')}catch{return ''}}
   const progress=id=>saved('reader-'+id)
-  const order=['three_pigs','rapunzel','red_car','patjuk','frog','rabbit','sunmoon','little_mermaid','bremen','princess_pea','nutcracker','night_before','gingerbread','elves_shoemaker']
+  const order=['three_pigs','rapunzel','red_car','patjuk','frog','rabbit','sunmoon','sun_wind','little_mermaid','bremen','princess_pea','nutcracker','night_before','gingerbread','elves_shoemaker']
   const sortIds=[...new Set([...order,...byId.keys()])].filter(id=>byId.has(id))
   const genres=[{icon:'all',title:'전체',ids:sortIds},...['korean','animal','princess','world','original','christmas'].map(x=>rows.find(row=>row.icon===x))]
   const url=(id,n=1)=>'?book='+id+'&ch='+n
