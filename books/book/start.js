@@ -18,7 +18,11 @@
     preload.rel='preload';preload.as='script';preload.href='book/'+readerURL
     document.head.append(preload)
     window.readings={}
-    if(window.shelfData.originals.includes(key))await load('voice/lines.js?v='+lines)
+    if(window.shelfData.originals.includes(key)){
+      const files=[load('voice/lines.js?v='+lines)]
+      if(location.protocol==='file:')files.push(load('offline/'+key+'.js'))
+      await Promise.all(files)
+    }
     else await load('volumes/'+key+'.js?v='+reader+book.version)
     await load(readerURL)
   }else{
