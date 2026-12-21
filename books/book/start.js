@@ -18,7 +18,7 @@
     preload.rel='preload';preload.as='script';preload.href='book/'+readerURL
     document.head.append(preload)
     window.readings={}
-    if(['red_car','three_pigs','rapunzel'].includes(key))await load('voice/lines.js?v='+lines)
+    if(window.shelfData.originals.includes(key))await load('voice/lines.js?v='+lines)
     else await load('volumes/'+key+'.js?v='+reader+book.version)
     await load(readerURL)
   }else{

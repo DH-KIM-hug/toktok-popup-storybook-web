@@ -1,0 +1,11 @@
+{
+  "name": "톡톡 팝업동화",
+  "short_name": "톡톡 팝업동화",
+  "display": "standalone",
+  "start_url": "../",
+  "scope": "../",
+  "orientation": "landscape",
+  "background_color": "#fff6e2",
+  "theme_color": "#19594c",
+  "icons": [{"src":"../assets/logo.webp","type":"image/webp","sizes":"any"}]
+}
