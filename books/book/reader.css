@@ -33,8 +33,17 @@ footer{bottom:calc(var(--bottom) + 2px);justify-content:center;align-items:end}
 #read{left:0;background:#185947;color:var(--cream);border-color:#153e35;box-shadow:inset 0 0 0 2px #fff5da,0 2px 0 #14382e,0 4px 9px #53221b38}
 #read svg{width:47%}
 #read.on{background:radial-gradient(closest-side,#185947 78%,transparent 80%),conic-gradient(#ffce65 calc(var(--elapsed,0)*1turn),#fff5da 0);box-shadow:0 2px 0 #153e35}
-#action{right:0}
+#action{right:0;touch-action:none;--steps:1;--progress:0turn;
+ background:radial-gradient(closest-side,#ffd16d 78%,transparent 82%),
+ repeating-conic-gradient(#684421 0deg 3deg,transparent 3deg calc(1turn / var(--steps))),
+ conic-gradient(#19765a var(--progress),#fff6df 0)}
 #action svg{width:62%;stroke-width:1.85}
+#action .pauseIcon,#action .againIcon,#action:is(.moving,.again) .handIcon{display:none}
+#action.moving .pauseIcon,#action.again .againIcon{display:block;width:53%;stroke-width:2.8}
+#action.pulling{transform:none;cursor:grabbing}
+#action.pulling::before,#action.pulling::after{content:"";position:absolute;pointer-events:none;border:2px solid var(--edge);border-radius:20px;box-shadow:0 2px 4px #421f1955}
+#action.pulling::before{width:6px;height:calc(var(--reach) - var(--knob) / 2);bottom:100%;background:#fff6df}
+#action.pulling::after{width:17px;height:17px;background:#ffd16d;bottom:calc(50% + max(var(--lift),var(--knob) / 2) - 10px)}
 footer .circle span{position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden;width:1px;height:1px}
 #words{min-height:32px;max-width:min(1000px,100% - 2 * var(--knob) - 18px);color:#fff6de;background:#421f19de;padding:4px 15px;border-radius:20px;font-size:clamp(14px,4cqmin,22px);line-height:1.37;word-break:keep-all;text-align:center;white-space:pre-line;text-wrap:balance}
 #reader.listening #words:before{display:inline-block;content:"Ⅱ";font-size:.83em;color:#ffda76;margin-right:.5em}
@@ -273,6 +282,7 @@ body.atHome{background:repeating-linear-gradient(0deg,#7e411003 0 1px,transparen
 .handGuide>div{display:flex;gap:10px;font-size:clamp(13px,1.87cqw,16px);font-weight:530;line-height:1.37;word-break:keep-all}
 .handGuide b{display:block;font:clamp(16px,2.45cqw,21px) School,sans-serif;margin-bottom:4px}
 .handGuide svg{flex:none;width:36px;height:36px;padding:3px;background:#ffdc83;border-radius:50%}
+#handHelp{font-size:clamp(13px,1.87cqw,16px);margin:12px 0 0;background:#ffe5a1;border-radius:12px;padding:8px 12px;text-align:center;font-weight:530;word-break:keep-all}
 #tryGesture{display:block;margin:15px auto 0;padding:9px 18px;background:#175947;color:#fff4dc;border-radius:24px;font:clamp(15px,2.27cqw,19px) School,sans-serif;min-height:42px}
 #handles{position:absolute;pointer-events:none;inset:0}
 #handles span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid #ffdf7b;color:#fff;font:27px School,sans-serif;background:#145345d9;box-shadow:0 2px 7px #381e1a80}
