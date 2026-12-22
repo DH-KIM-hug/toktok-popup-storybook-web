@@ -332,3 +332,38 @@ body.atHome{background:repeating-linear-gradient(0deg,#7e411003 0 1px,transparen
  body:not(.capture) #reader:not(.reading):has(#zoom[aria-pressed=true]) #words{background:#502818e0;padding:2px 16px;border-radius:16px;justify-self:center}
  body:not(.capture) #reader:not(.reading):has(#zoom[aria-pressed=true]) #title{filter:drop-shadow(0 0 4px #3e1e0b)}
 }
+
+#words{cursor:pointer;min-height:30px;padding:1px 8px}
+#read{position:relative;overflow:hidden;isolation:isolate}
+#read.on:before{content:"";position:absolute;inset:0;background:#27785f;transform-origin:left;transform:scaleX(var(--elapsed,0));z-index:-1}
+#reader.listening #words{background:#51291ed9;border-radius:16px;padding-inline:13px}
+#reader.listening #words:before{display:inline-block;content:"Ⅱ";font-size:.83em;color:#ffda76;margin-right:.5em}
+#reader.listening.paused #words:before{content:"▶"}
+#reader.listening.paused #read{background:#185947;color:var(--cream)}
+#gestures .bar{padding:0 0 10px}
+#gestures h2{font-size:clamp(20px,3.5cqw,29px)}
+#closeHelp{font-size:23px}
+.handGuide{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.handGuide>div{display:flex;gap:10px;font-size:clamp(13px,1.87cqw,16px);font-weight:530;line-height:1.37;word-break:keep-all}
+.handGuide b{display:block;font:clamp(16px,2.45cqw,21px) School,sans-serif;margin-bottom:4px}
+.handGuide svg{flex:none;width:36px;height:36px;padding:3px;background:#ffdc83;border-radius:50%}
+#tryGesture{display:block;margin:15px auto 0;padding:9px 18px;background:#175947;color:#fff4dc;border-radius:24px;font:clamp(15px,2.27cqw,19px) School,sans-serif;min-height:42px}
+#handles{position:absolute;pointer-events:none;inset:0}
+#handles span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid #ffdf7b;color:#fff;font:27px School,sans-serif;background:#145345d9;box-shadow:0 2px 7px #381e1a80}
+#touchHint{display:none}
+@container (min-aspect-ratio:3/2) and (min-height:346px) and (max-height:590px){
+ #reader:not(.reading) #touchHint{position:absolute;left:var(--side);top:calc(var(--top) + 110px);width:var(--deck);display:block;font:clamp(13px,1.77cqw,16px)/1.16 School,sans-serif;word-break:keep-all;min-height:43px;background:#582e24ac;color:#fff0c3;border-radius:15px;padding:5px 3px}
+}
+@container (max-height:440px){
+ #gestures{padding:10px 16px;max-height:94cqh}
+ #gestures .bar{top:-10px;padding-bottom:5px}
+ .handGuide{gap:10px 17px}
+ .handGuide svg{width:31px;height:31px}
+ #tryGesture{margin-top:10px}
+}
+@container (max-height:330px){
+ .handGuide>div{font-size:12px;gap:6px}
+ .handGuide b{font-size:15px;margin-bottom:1px}
+ .handGuide svg{width:26px;height:26px}
+ #gestures .bar{position:static}
+}

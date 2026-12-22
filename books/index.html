@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#97492e">
 <title>톡톡 팝업동화</title>
 <link rel="icon" href="assets/logo.webp">
-<link rel="stylesheet" href="book/reader.css?v=8d11582e670e">
+<link rel="stylesheet" href="book/reader.css?v=34cc68c559c4">
 <link rel="manifest" href="book/app.webmanifest">
 <script defer src="book/orientation.js?v=315787e1baeb"></script>
-<script defer src="book/registry.js?v=0e4f6252f9d3"></script>
+<script defer src="book/registry.js?v=9b63598dc4b6"></script>
 <script defer src="book/start.js?v=cbe77d483575"></script>
 </head>
 <body>
@@ -39,6 +39,7 @@
   <header>
     <a href="?" class="circle" id="home" aria-label="책장으로"><svg viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11H3z" fill="#f9cb63"/><path d="M9 21v-8h6v8"/></svg></a>
     <button id="contents" class="circle" aria-label="장면 고르기"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+    <button id="how" class="circle" aria-label="손으로 보는 방법" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M6 7a6 5 0 1 1 9 4.4q-3 1.4-3 4M12 20v.3" stroke-width="3"/></svg></button>
     <button id="title" aria-haspopup="dialog"><span></span><small></small></button>
     <button id="zoom" class="circle" aria-label="크게 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7M6 10h8"/><path class="plus" d="M10 6v8"/></svg></button>
     <button id="orbit" class="circle" aria-label="옆에서 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z" fill="#ffcc6a"/><path d="M2 7v10l10 5 10-5v-10M12 12v10"/></svg></button>
@@ -46,8 +47,10 @@
   <div id="stage">
     <canvas aria-label="입체 팝업북. 종이 인물을 톡 눌러 보세요. 스페이스 키로 이야기를 움직여요." tabindex="0"></canvas>
     <img id="still" hidden alt="">
+    <div id="handles" hidden aria-hidden="true"></div>
     <div id="loading">책을 펼치고 있어요</div>
   </div>
+  <button id="touchHint" hidden></button>
   <footer>
     <section id="passage" hidden aria-labelledby="passageName">
       <div class="passageBar">
@@ -57,7 +60,7 @@
       </div>
       <div id="sentences"></div>
     </section>
-    <p id="words" aria-live="polite"></p>
+    <button id="words" aria-live="polite"></button>
     <div class="row">
       <button id="prev" class="circle arrow" aria-label="이전 장면"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
       <button id="read"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="currentColor"/></svg><span>연속 읽기</span></button>
@@ -73,6 +76,16 @@
     <div id="seekPreview" hidden><img alt=""><span></span></div>
   </footer>
 </main>
+<dialog id="gestures" aria-labelledby="handTitle">
+  <div class="bar"><h2 id="handTitle">손으로 보는 방법</h2><button class="circle" id="closeHelp" aria-label="도움말 닫기" autofocus>×</button></div>
+  <div class="handGuide">
+    <div class="paperHelp"><svg viewBox="0 0 36 36"><path d="M6 14h24M12 8l-6 6 6 6M24 8l6 6-6 6M8 28h20"/></svg><div><b>장 넘기기</b>책 전체가 보일 때 옆으로 밀어요. 화살표로도 넘길 수 있어요.</div></div>
+    <div class="paperHelp"><svg viewBox="0 0 36 36"><path d="M14 22 5 31m0-9v9h9M22 14l9-9m0 9V5h-9"/><circle cx="18" cy="18" r="3"/></svg><div><b>크게 보고 옮기기</b>두 손가락을 벌린 뒤 한 손가락으로 끌어요. 돋보기를 누르면 전체로 돌아와요.</div></div>
+    <div class="paperHelp"><svg viewBox="0 0 36 36"><path d="m18 5 13 7-13 7-13-7zM5 12v13l13 7 13-7V12M18 19v13"/></svg><div><b>옆으로 돌려 보기</b>상자 버튼을 누르고 그림을 끌어요. 한 번 더 누르면 정면으로 돌아와요.</div></div>
+    <div><svg viewBox="0 0 36 36"><path d="m5 9 12 9-12 9z" fill="currentColor"/><path d="M24 9v18M31 9v18" stroke-width="3.5"/></svg><div><b>읽어 주기</b>듣는 중 그림을 톡 누르면 멈춰요. 다시 누르면 이어져요. 본문에서 원하는 줄을 고를 수 있어요.</div></div>
+  </div>
+  <button id="tryGesture" class="paperHelp"></button>
+</dialog>
 <dialog id="index">
   <div class="bar"><h2>장면 고르기</h2><button class="circle" id="dismiss" aria-label="닫기">×</button></div>
   <div id="jumps"></div>
