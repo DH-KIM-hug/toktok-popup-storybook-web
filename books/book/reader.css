@@ -117,6 +117,36 @@ h2{font-size:26px;margin:0}
 }
 #compare{display:block;width:fit-content;margin:9px auto 0;padding:9px 12px;color:#295f57;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 
+/* The name stands up on three separate paper folds. */
+#opening{position:absolute;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;width:100%;height:100%;background:#fff8e9;touch-action:manipulation;transform:none;outline-offset:-5px;transition:opacity .22s ease-in}
+#opening:focus:not(:focus-visible){outline:0}
+#opening[data-show=shelf]{opacity:0}
+#opening img{display:block;pointer-events:none;object-fit:contain}
+#studio,#identity{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+#studio img{width:min(52cqw,89cqh,560px);height:auto}
+#identity{visibility:hidden;gap:.23em;font-size:min(13cqh,8.6cqw,112px);background:repeating-linear-gradient(0deg,#97562504 0 1px,transparent 1px 4px),#fff4d7}
+#identity img{height:3.52em;width:3.52em;filter:drop-shadow(0 .065em .032em #673d1e29)}
+.appName{display:flex;align-items:center;justify-content:center;font:400 1em/1.2 School,sans-serif;letter-spacing:-.045em;white-space:nowrap;color:#124f48}
+.appName>*{font:inherit;transform-origin:bottom center;transform:rotate(var(--angle,0deg));text-shadow:0 .045em #78430d24}
+.appName i{color:#d94624;--angle:-6deg}
+.appName i+i{--angle:5deg;color:#e75c22;margin-left:.04em}
+.appName b{margin-left:.21em;--angle:0deg}
+#opening:not([data-show=studio]) #identity{visibility:visible}
+@media (prefers-reduced-motion:no-preference){
+ #opening[data-show=studio] #studio{animation:studioIn .26s ease-out both}
+ #opening:not([data-show=studio]) #identity{animation:studioIn .18s ease-out both}
+ #opening:not([data-show=studio]) .appName>*{animation:standUp .42s .14s both}
+ #opening:not([data-show=studio]) .appName i+i{animation-delay:.25s}
+ #opening:not([data-show=studio]) .appName b{animation-delay:.36s}
+}
+@media (prefers-reduced-motion:reduce){#opening{transition:none}}
+@keyframes studioIn{from{opacity:0}to{opacity:1}}
+@keyframes standUp{
+ 0%{opacity:0;transform:perspective(5em) rotateX(89deg) rotate(var(--angle))}
+ 65%{opacity:1;transform:perspective(5em) rotateX(-15deg) rotate(var(--angle))}
+ 100%{opacity:1;transform:perspective(5em) rotateX(0deg) rotate(var(--angle))}
+}
+
 /* Library. The full-width shelf edge sits exactly under each set of books. */
 body.atHome{background:repeating-linear-gradient(0deg,#7e411003 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#98511003 0 1px,transparent 1px 4px),#fff6e2;color:#273e38}
 #shelf{--pad:clamp(18px,4cqw,60px);--wood:#b2683c;--forest:#19594c;width:min(100%,1380px);margin:auto;padding:calc(var(--top) + 4px) max(var(--side),var(--pad)) calc(var(--bottom) + 36px);height:100%;overflow-y:auto;overscroll-behavior:contain}

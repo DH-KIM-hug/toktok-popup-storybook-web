@@ -2,6 +2,35 @@
   const {books,reader,lines,library}=window.shelfData
   const key=new URLSearchParams(location.search).get('book')
   const book=books.find(b=>b.id===key)
+  // The shelf and the reader use the same chapter number for resume links.
+  // The old name and number together identify a bookmark made before
+  // the new leaf was inserted. A later visit cannot move it a second time.
+  const divisions={
+    patjuk:[9,'마당과 바다',5,'마당에서 돌돌돌','밤바다에 풍덩!',['팥죽 잔치']],
+    snow_white:[9,'사과 할머니',5,'왕비의 변장','사과 할머니',['유리관','깨어나요']],
+    hansel:[11,'우리 집',6,'숲길에서 만난 아빠','포근한 우리 집',[]],
+    rapunzel:[8,'싹둑!',6,'싹둑!','먼 들판의 오두막',['빈 탑','다시 들린 노래']]
+  }
+  for(const [id,[ch,old,firstCount,first,second,later]] of Object.entries(divisions))try{
+    if(key&&key!==id)continue
+    const storage='popup-reader-'+id,mark=JSON.parse(localStorage.getItem(storage))
+    if(!mark)continue
+    if(mark.ch===ch&&mark.name===old){
+      if(mark.line>=firstCount){
+        // In Patjuk the last recording on the first page also supplies
+        // the first phrase on the second one.
+        mark.line+=Number(id==='patjuk')-firstCount
+        mark.ch++
+        mark.name=second
+      }else{
+        if(first===old)continue
+        mark.name=first
+        if(id==='patjuk'&&mark.line===4)delete mark.text
+      }
+    }else if(mark.ch>ch&&mark.name&&mark.name===later[mark.ch-ch-1])mark.ch++
+    else continue
+    localStorage.setItem(storage,JSON.stringify(mark))
+  }catch{}
   function load(path){
     const script=document.createElement('script')
     return new Promise((resolve,reject)=>{
