@@ -10,11 +10,11 @@
 <link rel="icon" sizes="32x32" type="image/png" href="book/brand/whale-tab-32.png">
 <link rel="icon" sizes="any" type="image/svg+xml" href="book/brand/whale-tab.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="book/brand/whale-180.png">
-<link rel="stylesheet" href="book/reader.css?v=aaf6321b75b7">
+<link rel="stylesheet" href="book/reader.css?v=b6e4b2695d7a">
 <link rel="manifest" href="book/app.webmanifest?v=whale1">
 <script defer src="book/orientation.js?v=315787e1baeb"></script>
 <script defer src="book/opening.js?v=514f3fdb9cf7"></script>
-<script defer src="book/registry.js?v=92c7a42af03d"></script>
+<script defer src="book/registry.js?v=355988e635e5"></script>
 <script defer src="book/start.js?v=bd6f30e1426a"></script>
 </head>
 <body>
@@ -66,11 +66,20 @@
       <button id="orbit" aria-label="옆에서 보기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z" fill="#ffcc6a"/><path d="M2 7v10l10 5 10-5v-10M12 12v10"/></svg><span>옆에서 보기</span></button>
       <button id="shut"><svg viewBox="0 0 24 24"><path d="M5 18V5c0-1.7 1-2.5 2.5-2.5H19v14H7.5a2.5 2.5 0 0 0 0 5H19m-1.5-5v5M9 3v13"/></svg><span>책 덮기</span></button>
     </div>
+    <button id="playPaper" hidden>그림으로 놀기</button>
     <button id="touchHint" hidden></button>
   </dialog>
   <div id="stage">
-    <canvas aria-label="입체 팝업북. 한 손가락으로 왼쪽이나 오른쪽으로 밀면 한 장씩 넘어가요. 키보드에서는 좌우 방향키를 누르세요." tabindex="0"></canvas>
+    <canvas aria-label="입체 팝업북. 반짝이는 인물이나 물건을 톡 누르면 움직여요. 스페이스 키로도 한 동작씩 볼 수 있어요. 한 손가락으로 왼쪽이나 오른쪽으로 밀면 한 장씩 넘어가요. 키보드에서는 좌우 방향키를 누르세요." tabindex="0"></canvas>
     <img id="still" draggable="false" hidden alt="">
+    <button id="cue" hidden aria-describedby="handHelp">
+      <svg viewBox="0 0 52 52" aria-hidden="true">
+        <path d="M40 1Q41 10 49 11Q41 12 40 21Q39 12 31 11Q39 10 40 1Z"/>
+        <path d="M8 29Q9 35 14 36Q9 37 8 43Q7 37 2 36Q7 35 8 29Z"/>
+      </svg>
+    </button>
+    <span id="resumeTip" role="status" hidden>그림을 톡 누르면 이어져요</span>
+    <span id="turnTip" hidden>왼쪽으로 쓱 넘겨요</span>
     <div id="handles" hidden aria-hidden="true"></div>
     <div id="loading">책을 펼치고 있어요</div>
   </div>
@@ -85,10 +94,6 @@
     </section>
     <button id="words" aria-live="polite"></button>
     <button id="read" class="circle"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="currentColor"/></svg><span>연속 읽기</span></button>
-    <button id="action" class="circle" aria-describedby="handHelp">
-      <svg class="pauseIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
-      <svg class="againIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 6M4 4v6h6"/></svg>
-      <svg class="handIcon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.8 14V6.3a1.8 1.8 0 0 1 3.6 0v5.1l4.9 1c2 .4 3.2 1.5 2.9 3.7l-1 5.4h-9L4.7 15a1.8 1.8 0 0 1 2.7-2.4l1.4 1.4Z" fill="#fff8da"/><path d="M4 4 2.7 2.7M4.5 8 2.2 8.6M16.7 4l1.6-1.6M10.6 1v.5"/></svg><span></span></button>
   </footer>
 </main>
 <dialog id="gestures" aria-labelledby="handTitle">
@@ -99,7 +104,7 @@
     <div class="paperHelp"><svg viewBox="0 0 36 36"><path d="m18 5 13 7-13 7-13-7zM5 12v13l13 7 13-7V12M18 19v13"/></svg><div><b>옆으로 돌려 보기</b>메뉴에서 ‘옆에서 보기’를 누르고 그림을 끌어요. 오른쪽 위 화살표로 돌아와요.</div></div>
     <div><svg viewBox="0 0 36 36"><path d="m5 9 12 9-12 9z" fill="currentColor"/><path d="M24 9v18M31 9v18" stroke-width="3.5"/></svg><div><b>읽어 주기</b>초록 버튼으로 들어요. 그림을 톡 누르면 멈추고 다시 누르면 이어져요.</div></div>
   </div>
-  <p id="handHelp" class="paperHelp"><b>노란 손</b>　한 번에 하나씩 움직여요. 움직일 때 누르면 멈춰요. 위로 끌면 손끝을 따라와요.</p>
+  <p id="handHelp" class="paperHelp"><b>반짝이는 그림을 톡!</b> 한 번에 한 동작씩 이어져요. 움직일 때 그림을 누르면 잠깐 멈춰요.</p>
   <button id="tryGesture" class="paperHelp"></button>
 </dialog>
 <dialog id="index">

@@ -27,23 +27,27 @@ footer{bottom:calc(var(--bottom) + 2px);justify-content:center;align-items:end}
 .circle,#restart{display:flex;align-items:center;justify-content:center;background:var(--cream);border:2px solid var(--edge);box-shadow:0 2px 0 var(--edge),0 4px 10px #53221b38}
 .circle{width:var(--knob,44px);height:var(--knob,44px);border-radius:50%;flex:none}
 .circle svg{width:56%}
-#restore,#action{background:#ffd16d}
+#restore{background:#ffd16d}
 #more svg{stroke-width:2.55}
-#read,#action{position:absolute;bottom:0}
+#read{position:absolute;bottom:0}
 #read{left:0;background:#185947;color:var(--cream);border-color:#153e35;box-shadow:inset 0 0 0 2px #fff5da,0 2px 0 #14382e,0 4px 9px #53221b38}
 #read svg{width:47%}
 #read.on{background:radial-gradient(closest-side,#185947 78%,transparent 80%),conic-gradient(#ffce65 calc(var(--elapsed,0)*1turn),#fff5da 0);box-shadow:0 2px 0 #153e35}
-#action{right:0;touch-action:none;--steps:1;--progress:0turn;
- background:radial-gradient(closest-side,#ffd16d 78%,transparent 82%),
- repeating-conic-gradient(#684421 0deg 3deg,transparent 3deg calc(1turn / var(--steps))),
- conic-gradient(#19765a var(--progress),#fff6df 0)}
-#action svg{width:62%;stroke-width:1.85}
-#action .pauseIcon,#action .againIcon,#action:is(.moving,.again) .handIcon{display:none}
-#action.moving .pauseIcon,#action.again .againIcon{display:block;width:53%;stroke-width:2.8}
-#action.pulling{transform:none;cursor:grabbing}
-#action.pulling::before,#action.pulling::after{content:"";position:absolute;pointer-events:none;border:2px solid var(--edge);border-radius:20px;box-shadow:0 2px 4px #421f1955}
-#action.pulling::before{width:6px;height:calc(var(--reach) - var(--knob) / 2);bottom:100%;background:#fff6df}
-#action.pulling::after{width:17px;height:17px;background:#ffd16d;bottom:calc(50% + max(var(--lift),var(--knob) / 2) - 10px)}
+/* The glints mark a point on the cut paper. All touches still reach the
+   scene, including pinches and a page curl beginning on the sparkle. */
+#cue{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;color:#fff9c2}
+#cue svg,#cue::before{position:absolute;inset:0;width:100%;height:100%}
+#cue svg{fill:#fff99a;stroke:#fffce4;stroke-width:1.65;filter:drop-shadow(0 1px 1px #8d3603) drop-shadow(0 0 3px #ffb511)}
+#cue::before{content:"";inset:13%;width:74%;height:74%;border-radius:50%;border:2px solid #fffbd8;box-shadow:0 0 0 1px #8d470493,0 0 6px 2px #ffcc3b,inset 0 0 6px 1px #ffcc3b}
+#resumeTip,#turnTip{pointer-events:none;position:absolute;bottom:10%;padding:5px 13px;border-radius:25px;background:#173e34ef;color:var(--cream);font:17px School,sans-serif}
+@media(prefers-reduced-motion:no-preference){
+ #cue::before{animation:tell 2.2s ease-out infinite}
+ #cue svg{animation:twinkle 2.2s ease-in-out infinite}
+ #turnTip{animation:swipeTip 3.8s both}
+}
+@keyframes tell{0%{transform:scale(.8);opacity:.6}25%{opacity:1}72%,100%{transform:scale(1.25);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.8);opacity:.78}30%{transform:scale(1.1);opacity:1}65%{transform:scale(.91);opacity:.88}}
+@keyframes swipeTip{0%,15%{opacity:0;transform:translateX(18px)}35%,73%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(-32px)}}
 footer .circle span{position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden;width:1px;height:1px}
 #words{min-height:32px;max-width:min(1000px,100% - 2 * var(--knob) - 18px);color:#fff6de;background:#421f19de;padding:4px 15px;border-radius:20px;font-size:clamp(14px,4cqmin,22px);line-height:1.37;word-break:keep-all;text-align:center;white-space:pre-line;text-wrap:balance}
 #reader.listening #words:before{display:inline-block;content:"Ⅱ";font-size:.83em;color:#ffda76;margin-right:.5em}
@@ -51,7 +55,6 @@ footer .circle span{position:absolute;clip-path:inset(50%);white-space:nowrap;ov
 #reader.withLongLines #stage{bottom:calc(var(--foot) + 14px)}
 #reader.reading{--leaf:clamp(222px,39cqw,520px)}
 #reader.reading #stage{inset:var(--top) calc(var(--side) + var(--leaf) + 12px) calc(var(--bottom) + var(--knob) + 5px) var(--side)}
-#reader.reading #action{right:calc(var(--leaf) + 8px)}
 #passage{pointer-events:auto;position:fixed;top:calc(var(--top) + var(--knob) + 8px);right:var(--side);bottom:calc(var(--bottom) + 3px);background:#fff4da;border:2px solid var(--edge);border-radius:18px;box-shadow:0 3px 0 #482d23a1;padding:0 7px 8px;width:var(--leaf);overflow:hidden;touch-action:pan-y}
 .passageBar{display:flex;align-items:center;gap:8px;border-bottom:1px solid #dbba85;padding-left:5px}
 #passageName{flex:1;font:18px School,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -80,7 +83,7 @@ footer .circle span{position:absolute;clip-path:inset(50%);white-space:nowrap;ov
 .toolGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#ffe6ac;border-radius:14px;min-height:clamp(54px,16cqh,78px);font-size:clamp(13px,2.3cqw,16px)}
 .toolGrid button[aria-pressed=true],#showText[aria-expanded=true]{background:#1c5b49;color:var(--cream)}
 #zoom[aria-pressed=true] .plus{display:none}
-#touchHint{display:block;background:#185947;color:var(--cream);padding:7px 15px;font-size:15px;min-height:42px;margin:13px auto 0;border-radius:22px}
+#touchHint,#playPaper{display:block;background:#185947;color:var(--cream);padding:7px 15px;font-size:15px;min-height:42px;margin:13px auto 0;border-radius:22px}
 dialog{width:min(750px,93cqw);max-height:88cqh;color:#1e403b;background:#fff4da;border:3px solid #28413d;border-radius:25px;padding:18px;overscroll-behavior:contain}
 dialog::backdrop{background:#341e1cb3}
 .bar{display:flex;align-items:center;gap:10px;justify-content:space-between;position:sticky;top:-18px;z-index:1;background:#fff4da;padding:5px 0 15px}
@@ -108,7 +111,7 @@ h2{font-size:26px;margin:0}
 
 @container (max-height:310px){
  #tools{padding:8px 12px 12px}
- #touchHint{margin-top:8px;min-height:36px}
+ #touchHint,#playPaper{margin-top:8px;min-height:36px}
  .toolHead{margin-bottom:8px}
  .toolGrid button{gap:3px}
  #continuous,#hideText{height:33px;min-height:33px}
