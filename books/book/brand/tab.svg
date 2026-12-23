@@ -1,7 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <path fill="#073e39" d="M0 5H3V1Q6 1 8 4Q10 1 13 1V5H16V14Q11 14 8 16Q5 14 0 14Z"/>
-  <path fill="#fff7d8" d="M1 6H3V10Q6 10 8 13Q10 10 13 10V6H15V12Q11 12 8 14Q5 12 1 12Z"/>
-  <path fill="#ffd450" d="M4 2.5Q6 3 7.5 5V11Q6 9.5 4 9Z"/>
-  <path fill="#ff8032" d="M12 2.5Q10 3 8.5 5V11Q10 9.5 12 9Z"/>
-  <path fill="#e93425" d="M10 13L12 12.5V16L11 15L10 16Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 32 32">
+  <path fill="#063f43" d="M1 16L4 12Q11 11 16 15Q21 11 28 12L31 16L32 27Q23 26 16 31Q9 26 0 27Z"/>
+  <path fill="#e7a855" d="M3 16L16 18L29 16L30 25Q21 24 16 28Q11 24 2 25Z"/>
+  <path fill="#fff8db" d="M4 14Q11 13 16 17Q21 13 28 14L30 23Q21 21 16 26Q11 21 2 23Z"/>
+  <path fill="#c88b53" d="M10 19L16 25L26 19L18 17Z"/>
+  <path fill="#f43c2b" d="M15 27L18 26L19 32L17 31L15 32Z"/>
+  <path fill="#06734d" d="M1 18L5 7L10 18Z"/>
+  <path fill="#ffcb38" d="M7 19V12L13 5L20 12V22Z"/>
+  <path fill="#ed7821" d="M20 22V12L26 10V19Z"/>
+  <path fill="#99261c" d="M4 14L12 2L20 3L29 14L20 16L13 7L6 15Z"/>
+  <path fill="#ff3b24" d="M4 13L12 2L20 2L29 13L20 15L13 5Z"/>
+  <path fill="#c91f18" d="M4 13L12 2L13 5Z"/>
+  <path fill="#074849" d="M11 20V16A2.5 2.5 0 0 1 16 16V21Z"/>
+  <circle cx="13" cy="10" r="1.55" fill="#fff9df"/>
 </svg>

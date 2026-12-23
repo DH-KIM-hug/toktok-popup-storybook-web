@@ -8,7 +8,7 @@
   "background_color": "#fff6e2",
   "theme_color": "#19594c",
   "icons": [
-    {"src":"brand/book-192.png","type":"image/png","sizes":"192x192"},
-    {"src":"brand/book-512.png","type":"image/png","sizes":"512x512"}
+    {"src":"brand/cottage-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"brand/cottage-512.png","type":"image/png","sizes":"512x512"}
   ]
 }
