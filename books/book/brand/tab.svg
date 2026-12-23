@@ -4,12 +4,9 @@
   <path fill="#fff8db" d="M4 14Q11 13 16 17Q21 13 28 14L30 23Q21 21 16 26Q11 21 2 23Z"/>
   <path fill="#c88b53" d="M10 19L16 25L26 19L18 17Z"/>
   <path fill="#f43c2b" d="M15 27L18 26L19 32L17 31L15 32Z"/>
-  <path fill="#06734d" d="M1 18L5 7L10 18Z"/>
-  <path fill="#ffcb38" d="M7 19V12L13 5L20 12V22Z"/>
-  <path fill="#ed7821" d="M20 22V12L26 10V19Z"/>
-  <path fill="#99261c" d="M4 14L12 2L20 3L29 14L20 16L13 7L6 15Z"/>
-  <path fill="#ff3b24" d="M4 13L12 2L20 2L29 13L20 15L13 5Z"/>
-  <path fill="#c91f18" d="M4 13L12 2L13 5Z"/>
-  <path fill="#074849" d="M11 20V16A2.5 2.5 0 0 1 16 16V21Z"/>
-  <circle cx="13" cy="10" r="1.55" fill="#fff9df"/>
+  <path fill="#058dba" d="M12 7Q5 2 8 1Q11 0 12 7M14 6Q14 -2 18 1Q20 3 14 6"/>
+  <path fill="#0754b2" d="M4 13C3 4 14 1 20 10Q24 14 26 9Q21 9 21 4Q25 3 27 6Q29 3 32 3Q32 9 28 10Q24 21 13 19Z"/>
+  <path fill="#ffcb7f" d="M4 12Q12 16 21 16Q9 23 4 12Z"/>
+  <path fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" d="M11 10Q13 7 15 10"/>
+  <path fill="#00b9b7" d="M3 20Q7 13 12 18Q16 20 19 17Q25 12 29 19Q25 17 22 20L16 23L9 19Z"/>
 </svg>

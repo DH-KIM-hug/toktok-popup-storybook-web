@@ -3,10 +3,12 @@
 ;(()=>{
   const query=new URLSearchParams(location.search)
   const code=query.get('intro')
+  const brand=document.querySelector('#brand img')
+  const selected=brand.getAttribute('src').split('/').pop().split('.')[0]
   const names=['cottage','butterfly','whale']
   // Keep older links playable. A preview applies to this visit only.
   const legacy=['a','b','c'].indexOf(code)
-  const mark=code==='book'?'cottage':names.includes(code)?code:names[legacy]
+  const mark=code==='book'?selected:names.includes(code)?code:names[legacy]
   const preview=!!mark
   let seen=false
   try{
@@ -16,13 +18,13 @@
   if(query.has('book')||query.has('capture')||query.has('shelf')||seen&&!preview)return
   const opening=document.querySelector('#opening'),shelf=document.querySelector('#shelf')
   const studio=document.querySelector('#studio img'),art=document.querySelector('#identity img')
-  if(preview&&mark!=='cottage'){
+  if(preview&&mark!==selected){
     for(const icon of document.querySelectorAll('link[rel=icon]')){
-      icon.href=icon.href.replace('/cottage-tab','/'+mark+'-tab')
+      icon.href=icon.href.replace('/'+selected+'-tab','/'+mark+'-tab')
     }
-    document.querySelector('#brand img').src='book/brand/'+mark+'.webp'
+    brand.src='book/brand/'+mark+'.webp'
   }
-  art.src=document.querySelector('#brand img').src
+  art.src=brand.src
   studio.src='book/brand/ddoystory.png'
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   const controller=new AbortController(),events={signal:controller.signal}
